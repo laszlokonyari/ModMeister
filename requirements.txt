@@ -1,8 +1,8 @@
-dotenv~=0.9.9
+discord.py[voice]>=2.7.1
+davey>=0.1.0,<0.2.0
+imageio-ffmpeg
 python-dotenv~=1.1.1
-discord.py[voice]
 openai
 google-genai
 yt-dlp
 spotipy
-PyNaCl
