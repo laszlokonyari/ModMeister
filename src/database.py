@@ -1,7 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
+from pathlib import Path
 import sqlite3
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+DB_PATH = os.getenv("DB_PATH", "botdatabase.db")
 
 
 @dataclass(frozen=True)
@@ -21,8 +29,11 @@ class WarningRecord:
 
 
 class Database:
-    def __init__(self, path: str = "botdatabase.db") -> None:
-        self._conn = sqlite3.connect(path)
+    def __init__(self, path: str = DB_PATH) -> None:
+        db_file = Path(path)
+        if db_file.parent and str(db_file.parent) != ".":
+            db_file.parent.mkdir(parents=True, exist_ok=True)
+        self._conn = sqlite3.connect(db_file)
         self._init_schema()
 
     def _init_schema(self) -> None:

@@ -1,7 +1,11 @@
 .git
 .github
-.env
-venv/
-__pycache__/
+.venv
+.idea
+__pycache__
 *.pyc
-botdatabase.db
+*.pyo
+.env
+*.db
+data
+README.md

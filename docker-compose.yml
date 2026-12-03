@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   modmeister:
     image: ghcr.io/laszlokonyari/modmeister:latest
@@ -7,11 +5,13 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    environment:
+      - DB_PATH=/app/data/botdatabase.db
     volumes:
-      - ./botdatabase.db:/app/botdatabase.db
+      - ./data:/app/data
 
   watchtower:
-    image: containrrr/watchtower
+    image: containrrr/watchtower:latest
     container_name: modmeister-watchtower
     restart: unless-stopped
     volumes:

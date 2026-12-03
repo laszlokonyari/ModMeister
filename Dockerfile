@@ -1,7 +1,10 @@
-FROM python:3.10-slim
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends ffmpeg gcc g++ make libsodium-dev libopus0 && \
+    apt-get install -y --no-install-recommends libopus0 && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -9,6 +12,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
+COPY src/ ./src/
 
 CMD ["python", "src/main.py"]
