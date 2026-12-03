@@ -68,7 +68,7 @@ ModMeister uses Watchtower for automatic updates. Run these commands on your VPS
 
 ```bash
 mkdir ModMeister && cd ModMeister
-wget [https://raw.githubusercontent.com/laszlokonyari/ModMeister/master/docker-compose.yml](https://raw.githubusercontent.com/laszlokonyari/ModMeister/master/docker-compose.yml)
+wget https://raw.githubusercontent.com/laszlokonyari/ModMeister/master/docker-compose.yml
 touch .env botdatabase.db
 nano .env
 docker compose up -d
@@ -77,7 +77,7 @@ docker compose up -d
 ### Local Development Setup
 
 ```bash
-git clone [https://github.com/laszlokonyari/ModMeister.git](https://github.com/laszlokonyari/ModMeister.git)
+git clone https://github.com/laszlokonyari/ModMeister.git
 cd ModMeister
 python -m venv .venv
 pip install -r requirements.txt
